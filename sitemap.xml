@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <!--
+        EMD Minisite Sitemap Template
+
+        INSTRUCTIONS:
+        1. Replace DOMAIN_PLACEHOLDER with your actual domain
+        2. Update lastmod dates when pages are updated (format: YYYY-MM-DD)
+        3. Priority: 1.0 = highest, 0.5 = medium, 0.3 = low
+        4. Changefreq: always, hourly, daily, weekly, monthly, yearly, never
+    -->
+
+    <!-- Homepage - Highest priority -->
+    <url>
+        <loc>https://DOMAIN_PLACEHOLDER/</loc>
+        <lastmod>2025-02-16</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+    </url>
+
+    <!-- Privacy Policy -->
+    <url>
+        <loc>https://DOMAIN_PLACEHOLDER/privacy.html</loc>
+        <lastmod>2025-02-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.3</priority>
+    </url>
+
+    <!-- Terms and Conditions -->
+    <url>
+        <loc>https://DOMAIN_PLACEHOLDER/terms.html</loc>
+        <lastmod>2025-02-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.3</priority>
+    </url>
+
+    <!--
+        Add additional pages here as needed
+
+        Example:
+        <url>
+            <loc>https://DOMAIN_PLACEHOLDER/about.html</loc>
+            <lastmod>2025-02-16</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.7</priority>
+        </url>
+    -->
+</urlset>

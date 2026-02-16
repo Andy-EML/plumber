@@ -23,10 +23,16 @@ This template enables rapid deployment of location-specific and niche-specific E
 emd-minisite-template/
 ├── index.html              # Main HTML template with Schema.org markup
 ├── config.js.example       # Configuration template (copy to config.js)
+├── privacy.html            # UK GDPR compliant privacy policy (auto-populates from config)
+├── terms.html              # Business terms and conditions (auto-populates from config)
+├── robots.txt              # Search engine crawling rules (template - run generator)
+├── sitemap.xml             # XML sitemap for search engines (template - run generator)
+├── llms.txt                # AI/LLM discoverability file (template - run generator)
 ├── styles/
 │   └── main.css           # Responsive CSS (mobile-first, no framework)
 ├── scripts/
-│   └── form-handler.js    # Webhook form submission handler
+│   ├── form-handler.js    # Webhook form submission handler
+│   └── generate-seo-files.js  # Auto-generates robots.txt, sitemap.xml, llms.txt
 ├── images/                # Placeholder for images
 │   ├── hero-bg.jpg        # Hero section background
 │   ├── logo.png           # Company logo (180x60px recommended)
@@ -81,7 +87,22 @@ cd plumberwebdesignportsmouth
    - `webhook_url` - Your n8n webhook endpoint
    - `primary_color`, `secondary_color` - Brand colors
 
-### Step 3: Add Your Images
+### Step 3: Generate SEO Files
+
+After configuring `config.js`, generate your SEO files:
+
+```bash
+node scripts/generate-seo-files.js
+```
+
+This will create/update:
+- `robots.txt` - Search engine crawling instructions
+- `sitemap.xml` - XML sitemap with your domain
+- `llms.txt` - AI assistant discoverability file
+
+All files are auto-populated from your config.js settings.
+
+### Step 4: Add Your Images
 
 Replace placeholder images in the `images/` folder:
 

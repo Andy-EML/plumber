@@ -1,0 +1,28 @@
+# robots.txt for EMD Minisite Template
+# This file tells search engines which pages they can crawl
+
+User-agent: *
+Allow: /
+
+# Sitemap location (update domain in config.js will auto-generate correct URL)
+Sitemap: https://DOMAIN_PLACEHOLDER/sitemap.xml
+
+# Allow all major search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# Block common scrapers (optional - uncomment if needed)
+# User-agent: AhrefsBot
+# Disallow: /
+#
+# User-agent: SemrushBot
+# Disallow: /
+
+# Crawl delay (optional - uncomment if server load is high)
+# Crawl-delay: 10
