@@ -194,9 +194,9 @@
                 <div class="packages-grid">
                     <!-- Starter Package -->
                     <div class="package-card">
-                        <h3 class="package-name">Starter</h3>
-                        <div class="package-price">£799</div>
-                        <div class="package-price-sub">One-time setup + £49/month</div>
+                        <h3 class="package-name" id="starter-name">Starter</h3>
+                        <div class="package-price" id="starter-price">£799</div>
+                        <div class="package-price-sub" id="starter-price-sub">One-time setup + £49/month</div>
                         <p class="package-description">Perfect for plumbers just starting out who need a professional
                             online presence.</p>
                         <ul class="package-features">
@@ -265,9 +265,9 @@
                     <!-- Professional Package (Featured) -->
                     <div class="package-card featured">
                         <div class="package-badge">Most Popular</div>
-                        <h3 class="package-name">Professional</h3>
-                        <div class="package-price">£1,299</div>
-                        <div class="package-price-sub">One-time setup + £79/month</div>
+                        <h3 class="package-name" id="professional-name">Professional</h3>
+                        <div class="package-price" id="professional-price">£1,299</div>
+                        <div class="package-price-sub" id="professional-price-sub">One-time setup + £79/month</div>
                         <p class="package-description">Our most popular package for established plumbers ready to grow
                             their business online.</p>
                         <ul class="package-features">
@@ -348,9 +348,9 @@
 
                     <!-- Premium Package -->
                     <div class="package-card">
-                        <h3 class="package-name">Premium</h3>
-                        <div class="package-price">£1,999</div>
-                        <div class="package-price-sub">One-time setup + £99/month</div>
+                        <h3 class="package-name" id="premium-name">Premium</h3>
+                        <div class="package-price" id="premium-price">£1,999</div>
+                        <div class="package-price-sub" id="premium-price-sub">One-time setup + £99/month</div>
                         <p class="package-description">The complete solution for plumbers who want maximum online
                             visibility and lead generation.</p>
                         <ul class="package-features">
@@ -564,7 +564,7 @@
                         <div class="product-pricing">
                             <span class="product-price">From £99/month</span>
                         </div>
-                        <a href="#" id="ai-service-link" class="cta-button cta-primary product-cta">Learn More About AI
+                        <a href="#" id="ai-service-link" class="cta-button cta-primary product-cta" target="_blank" rel="noopener noreferrer">Learn More About AI
                             Receptionist</a>
                     </div>
                 </div>
@@ -766,6 +766,7 @@
                             <div>
                                 <h4>Service Area</h4>
                                 <p id="service-area-text"></p>
+                                <p id="local-areas-text" style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; line-height: 1.6;"></p>
                             </div>
                         </div>
                     </div>
@@ -783,13 +784,12 @@
                         reserved.</p>
                 </div>
                 <div class="footer-links">
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms & Conditions</a>
+                    <a href="privacy.html" id="privacy-link">Privacy Policy</a>
+                    <a href="terms.html" id="terms-link">Terms & Conditions</a>
                 </div>
                 <div class="footer-credits">
-                    <p>Website by <a href="https://elmdale.co.uk" target="_blank">Elmdale IT Services</a></p>
-                    <p>AI Services by <a href="https://antekautomation.com" target="_blank" id="antek-link">Antek
-                            Automation</a></p>
+                    <p id="footer-built-by">Website by <a href="https://webdesignfortradespeople.co.uk" target="_blank" id="footer-built-link">Web Design for Tradespeople</a></p>
+                    <p>AI Services by <a href="https://www.antekautomation.com" target="_blank" id="antek-link">Antek Automation</a></p>
                 </div>
             </div>
         </div>
@@ -848,6 +848,13 @@
             if (SITE_CONFIG.has_location) {
                 document.getElementById('service-area-text').textContent =
                     `${SITE_CONFIG.city} & ${SITE_CONFIG.service_radius} radius`;
+
+                // Add local areas if provided
+                if (SITE_CONFIG.local_areas) {
+                    document.getElementById('local-areas-text').innerHTML =
+                        '<strong>Including:</strong> ' + SITE_CONFIG.local_areas;
+                }
+
                 if (document.getElementById('location')) {
                     document.getElementById('location').value = SITE_CONFIG.city;
                 }
@@ -869,7 +876,65 @@
 
             // Set footer
             document.getElementById('current-year').textContent = new Date().getFullYear();
-            document.getElementById('footer-business-name').textContent = SITE_CONFIG.business_name;
+            // Use footer_built_by_name for copyright (Web Design for Tradespeople), fallback to business_name
+            const copyrightName = SITE_CONFIG.footer_built_by_name || SITE_CONFIG.business_name;
+            document.getElementById('footer-business-name').textContent = copyrightName;
+
+            // Set footer credits
+            if (SITE_CONFIG.footer_built_by_text && SITE_CONFIG.footer_built_by_link && SITE_CONFIG.footer_built_by_name) {
+                document.getElementById('footer-built-by').innerHTML =
+                    SITE_CONFIG.footer_built_by_text + ' <a href="' + SITE_CONFIG.footer_built_by_link + '" target="_blank" id="footer-built-link">' + SITE_CONFIG.footer_built_by_name + '</a>';
+            }
+
+            // Set privacy and terms links
+            if (SITE_CONFIG.privacy_policy_url) {
+                document.getElementById('privacy-link').setAttribute('href', SITE_CONFIG.privacy_policy_url);
+            }
+            if (SITE_CONFIG.terms_url) {
+                document.getElementById('terms-link').setAttribute('href', SITE_CONFIG.terms_url);
+            }
+
+            // Set pricing packages
+            if (SITE_CONFIG.show_pricing && SITE_CONFIG.pricing_packages) {
+                // Starter package
+                if (SITE_CONFIG.pricing_packages.starter) {
+                    const starter = SITE_CONFIG.pricing_packages.starter;
+                    if (starter.name) document.getElementById('starter-name').textContent = starter.name;
+                    if (starter.show_price) {
+                        if (starter.price) document.getElementById('starter-price').textContent = starter.price;
+                        if (starter.price_period) document.getElementById('starter-price-sub').textContent = starter.price_period;
+                    } else {
+                        document.getElementById('starter-price').style.display = 'none';
+                        document.getElementById('starter-price-sub').style.display = 'none';
+                    }
+                }
+
+                // Professional package
+                if (SITE_CONFIG.pricing_packages.professional) {
+                    const professional = SITE_CONFIG.pricing_packages.professional;
+                    if (professional.name) document.getElementById('professional-name').textContent = professional.name;
+                    if (professional.show_price) {
+                        if (professional.price) document.getElementById('professional-price').textContent = professional.price;
+                        if (professional.price_period) document.getElementById('professional-price-sub').textContent = professional.price_period;
+                    } else {
+                        document.getElementById('professional-price').style.display = 'none';
+                        document.getElementById('professional-price-sub').style.display = 'none';
+                    }
+                }
+
+                // Premium package
+                if (SITE_CONFIG.pricing_packages.premium) {
+                    const premium = SITE_CONFIG.pricing_packages.premium;
+                    if (premium.name) document.getElementById('premium-name').textContent = premium.name;
+                    if (premium.show_price) {
+                        if (premium.price) document.getElementById('premium-price').textContent = premium.price;
+                        if (premium.price_period) document.getElementById('premium-price-sub').textContent = premium.price_period;
+                    } else {
+                        document.getElementById('premium-price').style.display = 'none';
+                        document.getElementById('premium-price-sub').style.display = 'none';
+                    }
+                }
+            }
 
             // Set hidden form field
             document.getElementById('site_source').value = SITE_CONFIG.site_id;

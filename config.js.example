@@ -129,6 +129,14 @@ const SITE_CONFIG = {
      */
     service_radius: "30 miles",
 
+    /**
+     * Local areas served (comma-separated list)
+     * These will be displayed in the service area section for local SEO
+     * Example: "Southsea, Fratton, Cosham, Havant, Fareham"
+     * Leave empty to not display local areas
+     */
+    local_areas: "Southsea, Fratton, Cosham, Havant, Fareham, Waterlooville, Emsworth, Gosport",
+
 
     // ============================================
     // WEBHOOK & INTEGRATION
@@ -201,6 +209,64 @@ const SITE_CONFIG = {
      * Set to false to hide portfolio if you don't have examples yet
      */
     portfolio_enabled: true,
+
+
+    // ============================================
+    // PRICING PACKAGES
+    // ============================================
+
+    /**
+     * Pricing package configuration
+     * Set show_pricing to false to hide prices entirely
+     * Or customize prices and features for each package
+     */
+    show_pricing: true,
+
+    pricing_packages: {
+        starter: {
+            name: "Starter",
+            price: "£799",
+            price_period: "One-time setup + £49/month",
+            show_price: true  // Set to false to hide this package's price
+        },
+        professional: {
+            name: "Professional",
+            price: "£1,299",
+            price_period: "One-time setup + £79/month",
+            show_price: true
+        },
+        premium: {
+            name: "Premium",
+            price: "£1,999",
+            price_period: "One-time setup + £99/month",
+            show_price: true
+        }
+    },
+
+
+    // ============================================
+    // FOOTER & LEGAL LINKS
+    // ============================================
+
+    /**
+     * Footer credits - website built by
+     * Default: "Web Design for Tradespeople"
+     */
+    footer_built_by_text: "Website by",
+    footer_built_by_link: "https://webdesignfortradespeople.co.uk",
+    footer_built_by_name: "Web Design for Tradespeople",
+
+    /**
+     * Privacy Policy URL
+     * Can be external link or relative path to privacy.html
+     */
+    privacy_policy_url: "privacy.html",
+
+    /**
+     * Terms & Conditions URL
+     * Can be external link or relative path to terms.html
+     */
+    terms_url: "terms.html",
 
 
     // ============================================
