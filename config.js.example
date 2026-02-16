@@ -1,0 +1,320 @@
+/**
+ * EMD Minisite Configuration Template
+ *
+ * INSTRUCTIONS:
+ * 1. Copy this file to config.js
+ * 2. Update all values with your site-specific information
+ * 3. DO NOT commit config.js to version control (add to .gitignore)
+ *
+ * This file contains all site-specific configuration for your EMD minisite.
+ * Each new site should have its own unique config.js file.
+ */
+
+const SITE_CONFIG = {
+    // ============================================
+    // SITE IDENTITY
+    // ============================================
+
+    /**
+     * Unique identifier for this site (lowercase, no spaces)
+     * Used for tracking in analytics and n8n workflows
+     * Example: "plumber-portsmouth" or "gas-engineer-manchester"
+     */
+    site_id: "plumber-portsmouth",
+
+    /**
+     * Primary domain name (without https://)
+     * Example: "plumberwebdesignportsmouth.co.uk"
+     */
+    domain: "plumberwebdesignportsmouth.co.uk",
+
+
+    // ============================================
+    // SEO CONFIGURATION
+    // ============================================
+
+    /**
+     * Site name - appears in browser title and schema markup
+     * Keep under 60 characters for best SEO results
+     */
+    site_name: "Plumber Web Design Portsmouth",
+
+    /**
+     * Tagline - secondary title text
+     * Keep concise and benefit-focused
+     */
+    tagline: "Professional Websites for Portsmouth Plumbers",
+
+    /**
+     * Meta description - appears in search results
+     * Keep between 150-160 characters for best results
+     * Should include primary keyword and call-to-action
+     */
+    meta_description: "Custom web design for plumbers in Portsmouth. Get more customers with a professional website. Fixed pricing, no contracts. Call 01234 567890 for a free quote.",
+
+    /**
+     * Keywords - comma-separated list
+     * Focus on primary and secondary keywords
+     */
+    keywords: "web design for plumbers portsmouth, plumber website portsmouth, portsmouth plumbing web design, plumber web design agency portsmouth",
+
+
+    // ============================================
+    // BUSINESS INFORMATION
+    // ============================================
+
+    /**
+     * Business/company name
+     * Appears in footer and schema markup
+     */
+    business_name: "Elmdale IT Services",
+
+    /**
+     * Primary contact phone number
+     * Format: UK format (e.g., "01234 567890" or "07123 456789")
+     */
+    phone: "01234 567890",
+
+    /**
+     * Primary contact email
+     * Should be domain-specific (e.g., hello@yourdomain.co.uk)
+     */
+    email: "hello@plumberwebdesignportsmouth.co.uk",
+
+
+    // ============================================
+    // LOCATION SETTINGS
+    // ============================================
+
+    /**
+     * Does this site target a specific geographic location?
+     * Set to true for city/region-specific EMD sites
+     * Set to false for generic/national sites
+     */
+    has_location: true,
+
+    /**
+     * City name (required if has_location is true)
+     * Example: "Portsmouth", "Manchester", "Liverpool"
+     */
+    city: "Portsmouth",
+
+    /**
+     * County/Region (optional but recommended for UK sites)
+     * Example: "Hampshire", "Greater Manchester", "Merseyside"
+     */
+    county: "Hampshire",
+
+    /**
+     * Postcode (for LocalBusiness schema)
+     * Can be approximate (e.g., "PO1 1AA")
+     */
+    postcode: "PO1 1AA",
+
+    /**
+     * Latitude coordinate (for map/location schema)
+     * Find using: https://www.latlong.net/
+     */
+    latitude: "50.8198",
+
+    /**
+     * Longitude coordinate (for map/location schema)
+     * Find using: https://www.latlong.net/
+     */
+    longitude: "-1.0880",
+
+    /**
+     * Service radius (how far you travel)
+     * Example: "30 miles", "50km", "Greater Portsmouth area"
+     */
+    service_radius: "30 miles",
+
+
+    // ============================================
+    // WEBHOOK & INTEGRATION
+    // ============================================
+
+    /**
+     * n8n webhook URL for form submissions
+     * Get this from your n8n workflow webhook trigger
+     * Example: "https://n8n.yourdomain.com/webhook/emd-contact-form"
+     */
+    webhook_url: "https://n8n.yourdomain.com/webhook/emd-contact-form",
+
+
+    // ============================================
+    // AI SERVICES (ANTEK AUTOMATION)
+    // ============================================
+
+    /**
+     * Show AI services section?
+     * Set to true to display AI Receptionist product card
+     * Set to false to hide the entire AI services section
+     */
+    show_ai_services: true,
+
+    /**
+     * AI service landing page URL
+     * Link to your Antek Automation AI Receptionist page
+     */
+    ai_service_url: "https://antekautomation.com/ai-receptionist",
+
+
+    // ============================================
+    // BRANDING & STYLING
+    // ============================================
+
+    /**
+     * Primary brand color (hex code)
+     * Used for buttons, links, and accents
+     * Default: #2ea3f2 (matches plumberwebdesign.co.uk)
+     */
+    primary_color: "#2ea3f2",
+
+    /**
+     * Secondary brand color (hex code)
+     * Used for hover states and gradients
+     * Default: #1a8cd8 (darker shade of primary)
+     */
+    secondary_color: "#1a8cd8",
+
+    /**
+     * Logo image path (relative to root)
+     * Recommended size: 180x60px (3:1 ratio)
+     * Format: PNG or SVG with transparent background
+     */
+    logo_url: "images/logo.png",
+
+
+    // ============================================
+    // CONTENT TOGGLES
+    // ============================================
+
+    /**
+     * Enable testimonials section?
+     * Set to false to hide testimonials if you don't have any yet
+     */
+    testimonials_enabled: true,
+
+    /**
+     * Enable portfolio section?
+     * Set to false to hide portfolio if you don't have examples yet
+     */
+    portfolio_enabled: true,
+
+
+    // ============================================
+    // ANALYTICS (OPTIONAL)
+    // ============================================
+
+    /**
+     * Google Analytics 4 Measurement ID
+     * Format: "G-XXXXXXXXXX"
+     * Leave empty to disable GA4 tracking
+     */
+    ga4_measurement_id: "",
+
+    /**
+     * Facebook Pixel ID
+     * Format: "1234567890"
+     * Leave empty to disable Facebook Pixel
+     */
+    facebook_pixel_id: "",
+
+    /**
+     * Google Tag Manager Container ID
+     * Format: "GTM-XXXXXX"
+     * Leave empty to disable GTM
+     */
+    gtm_container_id: "",
+};
+
+// ============================================
+// EXAMPLE CONFIGURATIONS FOR DIFFERENT SITES
+// ============================================
+
+/*
+// EXAMPLE 1: Geographic EMD Site (Portsmouth)
+const SITE_CONFIG = {
+    site_id: "plumber-portsmouth",
+    domain: "plumberwebdesignportsmouth.co.uk",
+    site_name: "Plumber Web Design Portsmouth",
+    tagline: "Professional Websites for Portsmouth Plumbers",
+    meta_description: "Custom web design for plumbers in Portsmouth. Get more customers with a professional website. Fixed pricing, no contracts. Call 01234 567890 for a free quote.",
+    keywords: "web design for plumbers portsmouth, plumber website portsmouth, portsmouth plumbing web design",
+    business_name: "Elmdale IT Services",
+    phone: "01234 567890",
+    email: "hello@plumberwebdesignportsmouth.co.uk",
+    has_location: true,
+    city: "Portsmouth",
+    county: "Hampshire",
+    postcode: "PO1 1AA",
+    latitude: "50.8198",
+    longitude: "-1.0880",
+    service_radius: "30 miles",
+    webhook_url: "https://n8n.yourdomain.com/webhook/emd-contact-form",
+    show_ai_services: true,
+    ai_service_url: "https://antekautomation.com/ai-receptionist",
+    primary_color: "#2563eb",
+    secondary_color: "#1e40af",
+    logo_url: "images/logo.png",
+    testimonials_enabled: true,
+    portfolio_enabled: true,
+};
+
+// EXAMPLE 2: Generic EMD Site (National)
+const SITE_CONFIG = {
+    site_id: "website-design-plumbers",
+    domain: "websitedesignforplumbers.co.uk",
+    site_name: "Website Design for Plumbers",
+    tagline: "Professional Plumber Websites Nationwide",
+    meta_description: "Expert web design services for plumbing businesses across the UK. Attract more customers with a professional website. Fixed pricing from £799. Get your free quote today.",
+    keywords: "website design for plumbers, plumber web design uk, plumbing website design, websites for plumbers",
+    business_name: "Elmdale IT Services",
+    phone: "01234 567890",
+    email: "hello@websitedesignforplumbers.co.uk",
+    has_location: false,
+    city: "",
+    county: "",
+    postcode: "",
+    latitude: "",
+    longitude: "",
+    service_radius: "",
+    webhook_url: "https://n8n.yourdomain.com/webhook/emd-contact-form",
+    show_ai_services: true,
+    ai_service_url: "https://antekautomation.com/ai-receptionist",
+    primary_color: "#2563eb",
+    secondary_color: "#1e40af",
+    logo_url: "images/logo.png",
+    testimonials_enabled: true,
+    portfolio_enabled: true,
+};
+
+// EXAMPLE 3: Niche Expansion Site (Gas Engineers)
+const SITE_CONFIG = {
+    site_id: "gas-engineer-web-design",
+    domain: "gasengineerwebdesign.co.uk",
+    site_name: "Gas Engineer Web Design",
+    tagline: "Professional Websites for Gas Engineers",
+    meta_description: "Specialist web design for gas engineers and heating businesses. Get more customers online with a professional website. Fixed pricing, no contracts. Free quote available.",
+    keywords: "gas engineer web design, heating engineer website design, web design for gas engineers uk",
+    business_name: "Elmdale IT Services",
+    phone: "01234 567890",
+    email: "hello@gasengineerwebdesign.co.uk",
+    has_location: false,
+    city: "",
+    county: "",
+    postcode: "",
+    latitude: "",
+    longitude: "",
+    service_radius: "",
+    webhook_url: "https://n8n.yourdomain.com/webhook/emd-contact-form",
+    show_ai_services: true,
+    ai_service_url: "https://antekautomation.com/ai-receptionist",
+    primary_color: "#dc2626", // Red for gas/heating
+    secondary_color: "#991b1b",
+    logo_url: "images/logo.png",
+    testimonials_enabled: true,
+    portfolio_enabled: true,
+};
+*/
